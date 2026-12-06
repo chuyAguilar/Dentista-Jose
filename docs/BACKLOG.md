@@ -30,6 +30,7 @@ Prioridades:
   - [B4 — Falsos positivos de la palabra «info»](#b4--falsos-positivos-de-la-palabra-info)
   - [B5 — Pruebas de componente o de punta a punta](#b5--pruebas-de-componente-o-de-punta-a-punta)
   - [B7 — vercel.json para encabezados e instalación](#b7--verceljson-para-encabezados-e-instalación)
+  - [B9 — El hook niega textos que nombran git push](#b9--el-hook-niega-textos-que-nombran-git-push)
 - [Cerrados](#cerrados)
   - [A5 — Despliegue en Vercel y prueba en Android](#a5--despliegue-en-vercel-y-prueba-en-android)
   - [M4 — Probar el respaldo del copiado en Android](#m4--probar-el-respaldo-del-copiado-en-android)
@@ -157,6 +158,12 @@ Prioridades:
 - **Por qué se pospone:** los encabezados no cuentan en Lighthouse y `role-guard.mjs` no deja a `desarrollo` escribir `vercel.json` (ADR-009).
 - **De dónde viene:** plan 002, 2026-10-07.
 - **Para cerrarla:** solo si estorba. Permitir `vercel.json` en `role-guard.mjs` (sesión normal), con su prueba en el arnés.
+
+### B9 — El hook niega textos que nombran git push
+- **Qué es:** `guard.mjs` niega un comando de shell que solo escribe la frase en un documento (por ejemplo, un script de `node -e` que edita `memory.md`).
+- **Por qué se pospone:** se prefiere negar de más (P2). Esas ediciones se hacen con Edit, que no pasa por el hook de shell.
+- **De dónde viene:** meta 005, 2026-10-07.
+- **Para cerrarla:** solo si estorba. Afinar `GIT_FORBIDDEN` para mirar solo el comando que se ejecuta, con su prueba en el arnés (sesión normal).
 
 ## Cerrados
 

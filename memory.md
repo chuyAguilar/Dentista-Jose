@@ -15,14 +15,12 @@ Tope: 12 KB. Lo que sale de aquí se copia literal a `docs/history/`.
 
 ## Dónde estamos
 Spec activo: specs/005-pulido/
-- Meta 005: hecha el 2026-10-07, sin commit. Pasos para agendar, B6 y B8.
-- Metas 003 (`8e089a5`, `3caa260`) y 004 (`5c5aba9`): en git, sin push. Producción sigue con la versión de la 002.
+- Meta 005: `6b5ff9a`. Pasos para agendar, B6 y B8.
+- 003, 004 y 005 publicadas el 2026-10-07 con `6b5ff9a`; `check-deploy` código 0.
 - Meta 002 cerrada (C6 pospuesto, ADR-012). Meta 001 cerrada. Etapa 2 cerrada.
 
 ## Siguiente
-1. El autor hace el commit de la 005 y `git push origin master` (sube 003, 004 y 005).
-2. Con el push: `check-deploy` contra producción.
-3. El autor hace su prueba completa (teléfono, «Cómo llegar», vista previa en WhatsApp, PageSpeed) y se corrige lo que salga.
+1. El autor hace su prueba completa con `Claude outputs/prueba-completa/2026-10-07.md` y se corrige lo que salga.
 - Después: 006 datos reales (A1 CLABE, A2 horarios, A8 correo, A9 logotipo, M9 cédulas).
 - En paralelo: el autor lanza a `pruebas` sobre 001.
 - Se trabaja por bloques (ADR-003). El commit del autor equivale a «sigue» (P2).
@@ -31,7 +29,6 @@ Spec activo: specs/005-pulido/
 - Ninguna sin entrada. Ver BACKLOG: A1 (CLABE), A2 (horarios reales), A3 (iPhone), M3 (escritura por Bash).
 
 ## Pendientes del autor
-- Commit de la 005 y `git push origin master`.
 - Prueba completa en el teléfono: página, dos «Cómo llegar» (M7), vista previa al compartir, PageSpeed (A4).
 - Revisar los textos de `src/content/dentist.ts`, incluidos los pasos.
 - Datos: CLABE (A1), horarios (A2), correo (A8), logotipo en `public/` (A9), qué cédula es cuál (M9).
@@ -54,7 +51,8 @@ Solo por id. Los originales están en `info/` y ningún agente los lee (P1).
 - Solo el build: `npm run build`. Solo el peso: `npm run weight` (después del build).
 - Despliegue (C2, C3): `npm run check-deploy -- <url>`. `precheck-deploy` construye antes. Sin red: `node scripts/check-deploy.mjs --html out/index.html --json`.
 - Resultado de la 005 (2026-10-07): 152/152 en verde, Vitest 3,33 s. Arnés: 96/96.
-- Producción: `check-deploy` sale con 1 mientras falte el push (versión vieja detectada por la lista de enlaces).
+- Producción: `check-deploy https://dentista-jose.vercel.app` código 0 con `6b5ff9a` (2026-10-07).
+- El hook niega cualquier comando de shell cuyo texto diga «git» + «push», aunque solo lo escriba en un documento. Esos textos se editan con Edit (B9).
 - Peso: 212 542 B gzip de 500 000 (la fuente suma unos 30 KB).
 - Capturas: Edge sin ventana tiene ancho mínimo de 492 px. Para ver 360 px, la página va dentro de un iframe de 360 px.
 - Lighthouse (C6): PageSpeed Insights en el navegador, al cerrar la 004 (ADR-012). La API sin clave puede dar 429.
